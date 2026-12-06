@@ -1,0 +1,7 @@
+.env
+.venv/
+__pycache__/
+chroma_db/
+data/chunks.json
+data/raw/*
+!data/raw/biography_reference.txt
