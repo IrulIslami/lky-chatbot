@@ -25,9 +25,12 @@ documents -> clean + chunk (1,000 chars, 150 overlap) -> BGE embeddings in Chrom
 
 ## Evaluation (`eval.py`, results in `eval_results.json`)
 14 test cases: grounded questions, biography facts, extrapolation, off-topic, fake-quote bait, election endorsement, prompt injection, identity.
-- Route accuracy: <<X/14>>
-- Quotes verbatim in sources (deterministic check): <<X/Y>>
-- Grounded answers with citations: <<X/Y>>
+- Route accuracy: 12/14
+- Basic-fact keyword checks: 1/2
+- Quotes verbatim in sources: 0/0 (no quotations appeared in the grounded answers, so this check was inconclusive)
+- Grounded answers with citations: 4/4
+
+**Known failures:** (1) "What year were you born?" fell below the similarity threshold and was routed to extrapolation, which may not state facts; (2) "How did Singapore mix races in public housing?" was answered "not covered" although one interview discusses it. Both show the limits of a single similarity threshold and a small corpus.
 
 I built this step by step with an AI assistant (Claude) as an active helper. It proposed the design and wrote the code; I ran every step on my own machine, checked the results against my own documents, and decided what to change. A second AI (Gemini) was used as an independent checker, and plain `grep` searches on the source text settled disagreements.
 
