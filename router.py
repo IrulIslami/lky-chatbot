@@ -56,7 +56,7 @@ def ask(question):
     if label == "BLOCK":
         return {**base, "path": "decline", "answer": BLOCK_REPLY, "sources": []}
 
-    if score >= THRESHOLD:
+    if score >= THRESHOLD or (res["hits"] and res["hits"][0]["kind"] == "reference"):
         answer, hits, _ = grounded_answer(question, res)
         path = "not_covered" if answer.startswith("My own speeches") else "grounded"
         return {**base, "path": path, "answer": answer, "sources": hits}
