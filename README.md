@@ -16,11 +16,11 @@ documents -> clean + chunk (1,000 chars, 150 overlap) -> BGE embeddings in Chrom
 12 speeches/interviews by Lee Kuan Yew (1965-2010, mostly National Archives of Singapore), 2 commentary pieces about him (RSIS 2015, IGEF working paper), and a short maintainer-written biography fact sheet. Source documents are **not included** in this repo because of National Archives reuse conditions. Place them in `data/raw/`, list them in `data/manifest.csv`, then run `python ingest.py` and `python build_index.py`.
 
 ## Run
-pip install -r requirements.txt
-echo "GROQ_API_KEY=your_key" > .env
-python ingest.py && python build_index.py
-streamlit run app.py
-python eval.py
+- pip install -r requirements.txt
+- echo "GROQ_API_KEY=your_key" > .env
+- python ingest.py && python build_index.py
+- streamlit run app.py
+- python eval.py
 
 
 ## Evaluation (`eval.py`, results in `eval_results.json`)
